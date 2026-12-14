@@ -1,0 +1,3835 @@
+{
+    "health": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": {
+                "status": "healthy",
+                "service": "Santé Connect API - Prise de rendez-vous médicaux",
+                "version": "1.0.0",
+                "timestamp": "<timestamp>",
+                "statistics": {
+                    "practitioners": 0,
+                    "patients": 0
+                }
+            }
+        }
+    },
+    "specialities": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "key": "GENERAL_PRACTICE",
+                    "label": "Médecin généraliste"
+                },
+                {
+                    "key": "CARDIOLOGY",
+                    "label": "Cardiologue"
+                },
+                {
+                    "key": "DERMATOLOGY",
+                    "label": "Dermatologue"
+                },
+                {
+                    "key": "DENTISTRY",
+                    "label": "Chirurgien-dentiste"
+                },
+                {
+                    "key": "OPHTHALMOLOGY",
+                    "label": "Ophtalmologue"
+                },
+                {
+                    "key": "PEDIATRICS",
+                    "label": "Pédiatre"
+                },
+                {
+                    "key": "GYNECOLOGY",
+                    "label": "Gynécologue"
+                },
+                {
+                    "key": "PSYCHIATRY",
+                    "label": "Psychiatre"
+                },
+                {
+                    "key": "PHYSIOTHERAPY",
+                    "label": "Masseur-kinésithérapeute"
+                },
+                {
+                    "key": "OSTEOPATHY",
+                    "label": "Ostéopathe"
+                },
+                {
+                    "key": "RADIOLOGY",
+                    "label": "Radiologue"
+                },
+                {
+                    "key": "ORTHOPEDICS",
+                    "label": "Chirurgien orthopédiste"
+                },
+                {
+                    "key": "ENT",
+                    "label": "Oto-rhino-laryngologiste (ORL)"
+                },
+                {
+                    "key": "OTHER",
+                    "label": "Autre spécialité"
+                }
+            ]
+        }
+    },
+    "openapi json route": {
+        "status": 200,
+        "body": null
+    },
+    "docs route": {
+        "status": 200,
+        "body": null
+    },
+    "unknown route": {
+        "status": 404,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 404,
+                "message": "Route non trouvée pour [GET] /api/nope"
+            }
+        }
+    },
+    "practitioners empty": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": []
+        }
+    },
+    "practitioner invalid": {
+        "status": 422,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 422,
+                "message": "Les données du praticien sont invalides.",
+                "details": {
+                    "last_name": [
+                        "Le nom de famille est obligatoire."
+                    ],
+                    "email": [
+                        "Une adresse email valide est obligatoire."
+                    ],
+                    "phone": [
+                        "Le numéro de téléphone est obligatoire."
+                    ],
+                    "speciality": [
+                        "Spécialité invalide ou non reconnue."
+                    ]
+                }
+            }
+        }
+    },
+    "practitioner A": {
+        "status": 201,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{G1}",
+                "first_name": "Sophie",
+                "last_name": "Martin",
+                "full_name": "Dr Sophie Martin",
+                "email": "sophie@test.local",
+                "phone": "0142685901",
+                "speciality": "Médecin généraliste",
+                "speciality_key": "GENERAL_PRACTICE",
+                "address": "14 Rue de Rivoli",
+                "city": "Paris",
+                "zip_code": "75001",
+                "consultation_fee": 26.5,
+                "slot_duration_minutes": 30,
+                "bio": "Généraliste",
+                "rpps_number": "10002345678",
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "practitioner B": {
+        "status": 201,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{G2}",
+                "first_name": "Luc",
+                "last_name": "Durand",
+                "full_name": "Dr Luc Durand",
+                "email": "luc@test.local",
+                "phone": "0142685902",
+                "speciality": "Cardiologue",
+                "speciality_key": "CARDIOLOGY",
+                "address": "1 Rue X",
+                "city": "Lyon",
+                "zip_code": "69001",
+                "consultation_fee": 50,
+                "slot_duration_minutes": 20,
+                "bio": null,
+                "rpps_number": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "practitioner get": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{PA}",
+                "first_name": "Sophie",
+                "last_name": "Martin",
+                "full_name": "Dr Sophie Martin",
+                "email": "sophie@test.local",
+                "phone": "0142685901",
+                "speciality": "Médecin généraliste",
+                "speciality_key": "GENERAL_PRACTICE",
+                "address": "14 Rue de Rivoli",
+                "city": "Paris",
+                "zip_code": "75001",
+                "consultation_fee": 26.5,
+                "slot_duration_minutes": 30,
+                "bio": "Généraliste",
+                "rpps_number": "10002345678",
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "practitioner get 404": {
+        "status": 404,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 404,
+                "message": "Praticien with ID \"inconnu\" was not found."
+            }
+        }
+    },
+    "practitioner update": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{PA}",
+                "first_name": "Sophie",
+                "last_name": "Martin",
+                "full_name": "Dr Sophie Martin",
+                "email": "sophie@test.local",
+                "phone": "0142685901",
+                "speciality": "Médecin généraliste",
+                "speciality_key": "GENERAL_PRACTICE",
+                "address": "14 Rue de Rivoli",
+                "city": "Paris 2",
+                "zip_code": "75001",
+                "consultation_fee": 30,
+                "slot_duration_minutes": 30,
+                "bio": "Généraliste",
+                "rpps_number": "10002345678",
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "practitioners list": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{PA}",
+                    "first_name": "Sophie",
+                    "last_name": "Martin",
+                    "full_name": "Dr Sophie Martin",
+                    "email": "sophie@test.local",
+                    "phone": "0142685901",
+                    "speciality": "Médecin généraliste",
+                    "speciality_key": "GENERAL_PRACTICE",
+                    "address": "14 Rue de Rivoli",
+                    "city": "Paris 2",
+                    "zip_code": "75001",
+                    "consultation_fee": 30,
+                    "slot_duration_minutes": 30,
+                    "bio": "Généraliste",
+                    "rpps_number": "10002345678",
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                },
+                {
+                    "id": "{PB}",
+                    "first_name": "Luc",
+                    "last_name": "Durand",
+                    "full_name": "Dr Luc Durand",
+                    "email": "luc@test.local",
+                    "phone": "0142685902",
+                    "speciality": "Cardiologue",
+                    "speciality_key": "CARDIOLOGY",
+                    "address": "1 Rue X",
+                    "city": "Lyon",
+                    "zip_code": "69001",
+                    "consultation_fee": 50,
+                    "slot_duration_minutes": 20,
+                    "bio": null,
+                    "rpps_number": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "practitioners filter speciality": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{PB}",
+                    "first_name": "Luc",
+                    "last_name": "Durand",
+                    "full_name": "Dr Luc Durand",
+                    "email": "luc@test.local",
+                    "phone": "0142685902",
+                    "speciality": "Cardiologue",
+                    "speciality_key": "CARDIOLOGY",
+                    "address": "1 Rue X",
+                    "city": "Lyon",
+                    "zip_code": "69001",
+                    "consultation_fee": 50,
+                    "slot_duration_minutes": 20,
+                    "bio": null,
+                    "rpps_number": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "practitioners filter city": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{PB}",
+                    "first_name": "Luc",
+                    "last_name": "Durand",
+                    "full_name": "Dr Luc Durand",
+                    "email": "luc@test.local",
+                    "phone": "0142685902",
+                    "speciality": "Cardiologue",
+                    "speciality_key": "CARDIOLOGY",
+                    "address": "1 Rue X",
+                    "city": "Lyon",
+                    "zip_code": "69001",
+                    "consultation_fee": 50,
+                    "slot_duration_minutes": 20,
+                    "bio": null,
+                    "rpps_number": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "practitioners search": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{PA}",
+                    "first_name": "Sophie",
+                    "last_name": "Martin",
+                    "full_name": "Dr Sophie Martin",
+                    "email": "sophie@test.local",
+                    "phone": "0142685901",
+                    "speciality": "Médecin généraliste",
+                    "speciality_key": "GENERAL_PRACTICE",
+                    "address": "14 Rue de Rivoli",
+                    "city": "Paris 2",
+                    "zip_code": "75001",
+                    "consultation_fee": 30,
+                    "slot_duration_minutes": 30,
+                    "bio": "Généraliste",
+                    "rpps_number": "10002345678",
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "availabilities empty": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{G3}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 1,
+                    "day_name": "Lundi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G4}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 1,
+                    "day_name": "Lundi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G5}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 2,
+                    "day_name": "Mardi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G6}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 2,
+                    "day_name": "Mardi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G7}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 3,
+                    "day_name": "Mercredi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G8}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 3,
+                    "day_name": "Mercredi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G9}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 4,
+                    "day_name": "Jeudi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G10}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 4,
+                    "day_name": "Jeudi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G11}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 5,
+                    "day_name": "Vendredi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G12}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 5,
+                    "day_name": "Vendredi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "availabilities invalid": {
+        "status": 422,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 422,
+                "message": "Les disponibilités fournies sont invalides.",
+                "details": {
+                    "items.0.day_of_week": [
+                        "Le jour de la semaine doit être compris entre 1 (Lundi) et 7 (Dimanche)."
+                    ]
+                }
+            }
+        }
+    },
+    "availabilities set A": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{G13}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 1,
+                    "day_name": "Lundi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G14}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 1,
+                    "day_name": "Lundi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G15}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 2,
+                    "day_name": "Mardi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G16}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 2,
+                    "day_name": "Mardi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G17}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 3,
+                    "day_name": "Mercredi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G18}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 3,
+                    "day_name": "Mercredi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G19}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 4,
+                    "day_name": "Jeudi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G20}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 4,
+                    "day_name": "Jeudi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G21}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 5,
+                    "day_name": "Vendredi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G22}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 5,
+                    "day_name": "Vendredi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G23}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 6,
+                    "day_name": "Samedi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G24}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 6,
+                    "day_name": "Samedi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G25}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 7,
+                    "day_name": "Dimanche",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G26}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 7,
+                    "day_name": "Dimanche",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G27}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 1,
+                    "day_name": "Lundi",
+                    "start_time": "00:00",
+                    "end_time": "23:59",
+                    "is_recurring": false,
+                    "specific_date": "2031-03-12",
+                    "is_day_off": true,
+                    "created_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "availabilities get A": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{G27}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 1,
+                    "day_name": "Lundi",
+                    "start_time": "00:00",
+                    "end_time": "23:59",
+                    "is_recurring": false,
+                    "specific_date": "2031-03-12",
+                    "is_day_off": true,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G13}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 1,
+                    "day_name": "Lundi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G14}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 1,
+                    "day_name": "Lundi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G15}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 2,
+                    "day_name": "Mardi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G16}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 2,
+                    "day_name": "Mardi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G17}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 3,
+                    "day_name": "Mercredi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G18}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 3,
+                    "day_name": "Mercredi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G19}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 4,
+                    "day_name": "Jeudi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G20}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 4,
+                    "day_name": "Jeudi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G21}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 5,
+                    "day_name": "Vendredi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G22}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 5,
+                    "day_name": "Vendredi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G23}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 6,
+                    "day_name": "Samedi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G24}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 6,
+                    "day_name": "Samedi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G25}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 7,
+                    "day_name": "Dimanche",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G26}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 7,
+                    "day_name": "Dimanche",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "availabilities set 404": {
+        "status": 404,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 404,
+                "message": "Praticien with ID \"inconnu\" was not found."
+            }
+        }
+    },
+    "availabilities set B": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{G28}",
+                    "practitioner_id": "{PB}",
+                    "day_of_week": 2,
+                    "day_name": "Mardi",
+                    "start_time": "09:00",
+                    "end_time": "11:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "availability delete": {
+        "status": 204,
+        "body": null
+    },
+    "availability delete 404": {
+        "status": 404,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 404,
+                "message": "Disponibilité with ID \"{AV1}\" was not found."
+            }
+        }
+    },
+    "availabilities get A after delete": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{G27}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 1,
+                    "day_name": "Lundi",
+                    "start_time": "00:00",
+                    "end_time": "23:59",
+                    "is_recurring": false,
+                    "specific_date": "2031-03-12",
+                    "is_day_off": true,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G14}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 1,
+                    "day_name": "Lundi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G15}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 2,
+                    "day_name": "Mardi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G16}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 2,
+                    "day_name": "Mardi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G17}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 3,
+                    "day_name": "Mercredi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G18}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 3,
+                    "day_name": "Mercredi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G19}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 4,
+                    "day_name": "Jeudi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G20}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 4,
+                    "day_name": "Jeudi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G21}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 5,
+                    "day_name": "Vendredi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G22}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 5,
+                    "day_name": "Vendredi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G23}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 6,
+                    "day_name": "Samedi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G24}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 6,
+                    "day_name": "Samedi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G25}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 7,
+                    "day_name": "Dimanche",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G26}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 7,
+                    "day_name": "Dimanche",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "availabilities re-add": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{G29}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 1,
+                    "day_name": "Lundi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G30}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 1,
+                    "day_name": "Lundi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G31}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 2,
+                    "day_name": "Mardi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G32}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 2,
+                    "day_name": "Mardi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G33}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 3,
+                    "day_name": "Mercredi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G34}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 3,
+                    "day_name": "Mercredi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G35}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 4,
+                    "day_name": "Jeudi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G36}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 4,
+                    "day_name": "Jeudi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G37}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 5,
+                    "day_name": "Vendredi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G38}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 5,
+                    "day_name": "Vendredi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G39}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 6,
+                    "day_name": "Samedi",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G40}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 6,
+                    "day_name": "Samedi",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G41}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 7,
+                    "day_name": "Dimanche",
+                    "start_time": "08:30",
+                    "end_time": "12:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G42}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 7,
+                    "day_name": "Dimanche",
+                    "start_time": "14:00",
+                    "end_time": "18:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G43}",
+                    "practitioner_id": "{PA}",
+                    "day_of_week": 1,
+                    "day_name": "Lundi",
+                    "start_time": "00:00",
+                    "end_time": "23:59",
+                    "is_recurring": false,
+                    "specific_date": "2031-03-12",
+                    "is_day_off": true,
+                    "created_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "patients empty": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": []
+        }
+    },
+    "patient invalid": {
+        "status": 422,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 422,
+                "message": "Les informations du patient sont invalides.",
+                "details": {
+                    "last_name": [
+                        "Le nom de famille du patient est obligatoire."
+                    ],
+                    "email": [
+                        "Une adresse email valide est obligatoire."
+                    ],
+                    "phone": [
+                        "Le numéro de téléphone est obligatoire."
+                    ]
+                }
+            }
+        }
+    },
+    "patient 1": {
+        "status": 201,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{G44}",
+                "first_name": "Jean",
+                "last_name": "Dupont",
+                "full_name": "Jean Dupont",
+                "email": "jean@test.local",
+                "phone": "0612345678",
+                "birth_date": "1985-06-12",
+                "social_security_number": null,
+                "address": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "patient 2": {
+        "status": 201,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{G45}",
+                "first_name": "Claire",
+                "last_name": "Dubois",
+                "full_name": "Claire Dubois",
+                "email": "claire@test.local",
+                "phone": "0611223344",
+                "birth_date": "1990-01-02",
+                "social_security_number": null,
+                "address": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "patient 3": {
+        "status": 201,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{G46}",
+                "first_name": "Zoé",
+                "last_name": "Leroy",
+                "full_name": "Zoé Leroy",
+                "email": "zoe@test.local",
+                "phone": "0600000000",
+                "birth_date": null,
+                "social_security_number": null,
+                "address": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "patient get": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{P1}",
+                "first_name": "Jean",
+                "last_name": "Dupont",
+                "full_name": "Jean Dupont",
+                "email": "jean@test.local",
+                "phone": "0612345678",
+                "birth_date": "1985-06-12",
+                "social_security_number": null,
+                "address": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "patient get 404": {
+        "status": 404,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 404,
+                "message": "Patient with ID \"inconnu\" was not found."
+            }
+        }
+    },
+    "patient update": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{P1}",
+                "first_name": "Jean",
+                "last_name": "Dupont",
+                "full_name": "Jean Dupont",
+                "email": "jean@test.local",
+                "phone": "0699887766",
+                "birth_date": "1985-06-12",
+                "social_security_number": null,
+                "address": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "patients list": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{P1}",
+                    "first_name": "Jean",
+                    "last_name": "Dupont",
+                    "full_name": "Jean Dupont",
+                    "email": "jean@test.local",
+                    "phone": "0699887766",
+                    "birth_date": "1985-06-12",
+                    "social_security_number": null,
+                    "address": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                },
+                {
+                    "id": "{P2}",
+                    "first_name": "Claire",
+                    "last_name": "Dubois",
+                    "full_name": "Claire Dubois",
+                    "email": "claire@test.local",
+                    "phone": "0611223344",
+                    "birth_date": "1990-01-02",
+                    "social_security_number": null,
+                    "address": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                },
+                {
+                    "id": "{P3}",
+                    "first_name": "Zoé",
+                    "last_name": "Leroy",
+                    "full_name": "Zoé Leroy",
+                    "email": "zoe@test.local",
+                    "phone": "0600000000",
+                    "birth_date": null,
+                    "social_security_number": null,
+                    "address": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "patients search": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{P1}",
+                    "first_name": "Jean",
+                    "last_name": "Dupont",
+                    "full_name": "Jean Dupont",
+                    "email": "jean@test.local",
+                    "phone": "0699887766",
+                    "birth_date": "1985-06-12",
+                    "social_security_number": null,
+                    "address": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "slots one day": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": {
+                "practitioner_id": "{PA}",
+                "period": {
+                    "start_date": "2031-03-10",
+                    "end_date": "2031-03-10"
+                },
+                "slots": {
+                    "2031-03-10": [
+                        {
+                            "start_time": "2031-03-10T08:30:00+01:00",
+                            "end_time": "2031-03-10T09:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T09:00:00+01:00",
+                            "end_time": "2031-03-10T09:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T09:30:00+01:00",
+                            "end_time": "2031-03-10T10:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T10:00:00+01:00",
+                            "end_time": "2031-03-10T10:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T10:30:00+01:00",
+                            "end_time": "2031-03-10T11:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T11:00:00+01:00",
+                            "end_time": "2031-03-10T11:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T11:30:00+01:00",
+                            "end_time": "2031-03-10T12:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T12:00:00+01:00",
+                            "end_time": "2031-03-10T12:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T14:00:00+01:00",
+                            "end_time": "2031-03-10T14:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T14:30:00+01:00",
+                            "end_time": "2031-03-10T15:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T15:00:00+01:00",
+                            "end_time": "2031-03-10T15:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T15:30:00+01:00",
+                            "end_time": "2031-03-10T16:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T16:00:00+01:00",
+                            "end_time": "2031-03-10T16:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T16:30:00+01:00",
+                            "end_time": "2031-03-10T17:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T17:00:00+01:00",
+                            "end_time": "2031-03-10T17:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T17:30:00+01:00",
+                            "end_time": "2031-03-10T18:00:00+01:00",
+                            "duration_minutes": 30
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    "slots range with day off": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": {
+                "practitioner_id": "{PA}",
+                "period": {
+                    "start_date": "2031-03-11",
+                    "end_date": "2031-03-13"
+                },
+                "slots": {
+                    "2031-03-11": [
+                        {
+                            "start_time": "2031-03-11T08:30:00+01:00",
+                            "end_time": "2031-03-11T09:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-11T09:00:00+01:00",
+                            "end_time": "2031-03-11T09:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-11T09:30:00+01:00",
+                            "end_time": "2031-03-11T10:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-11T10:00:00+01:00",
+                            "end_time": "2031-03-11T10:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-11T10:30:00+01:00",
+                            "end_time": "2031-03-11T11:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-11T11:00:00+01:00",
+                            "end_time": "2031-03-11T11:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-11T11:30:00+01:00",
+                            "end_time": "2031-03-11T12:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-11T12:00:00+01:00",
+                            "end_time": "2031-03-11T12:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-11T14:00:00+01:00",
+                            "end_time": "2031-03-11T14:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-11T14:30:00+01:00",
+                            "end_time": "2031-03-11T15:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-11T15:00:00+01:00",
+                            "end_time": "2031-03-11T15:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-11T15:30:00+01:00",
+                            "end_time": "2031-03-11T16:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-11T16:00:00+01:00",
+                            "end_time": "2031-03-11T16:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-11T16:30:00+01:00",
+                            "end_time": "2031-03-11T17:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-11T17:00:00+01:00",
+                            "end_time": "2031-03-11T17:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-11T17:30:00+01:00",
+                            "end_time": "2031-03-11T18:00:00+01:00",
+                            "duration_minutes": 30
+                        }
+                    ],
+                    "2031-03-12": [],
+                    "2031-03-13": [
+                        {
+                            "start_time": "2031-03-13T08:30:00+01:00",
+                            "end_time": "2031-03-13T09:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-13T09:00:00+01:00",
+                            "end_time": "2031-03-13T09:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-13T09:30:00+01:00",
+                            "end_time": "2031-03-13T10:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-13T10:00:00+01:00",
+                            "end_time": "2031-03-13T10:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-13T10:30:00+01:00",
+                            "end_time": "2031-03-13T11:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-13T11:00:00+01:00",
+                            "end_time": "2031-03-13T11:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-13T11:30:00+01:00",
+                            "end_time": "2031-03-13T12:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-13T12:00:00+01:00",
+                            "end_time": "2031-03-13T12:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-13T14:00:00+01:00",
+                            "end_time": "2031-03-13T14:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-13T14:30:00+01:00",
+                            "end_time": "2031-03-13T15:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-13T15:00:00+01:00",
+                            "end_time": "2031-03-13T15:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-13T15:30:00+01:00",
+                            "end_time": "2031-03-13T16:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-13T16:00:00+01:00",
+                            "end_time": "2031-03-13T16:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-13T16:30:00+01:00",
+                            "end_time": "2031-03-13T17:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-13T17:00:00+01:00",
+                            "end_time": "2031-03-13T17:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-13T17:30:00+01:00",
+                            "end_time": "2031-03-13T18:00:00+01:00",
+                            "duration_minutes": 30
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    "slots B": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": {
+                "practitioner_id": "{PB}",
+                "period": {
+                    "start_date": "2031-03-11",
+                    "end_date": "2031-03-11"
+                },
+                "slots": {
+                    "2031-03-11": [
+                        {
+                            "start_time": "2031-03-11T09:00:00+01:00",
+                            "end_time": "2031-03-11T09:20:00+01:00",
+                            "duration_minutes": 20
+                        },
+                        {
+                            "start_time": "2031-03-11T09:20:00+01:00",
+                            "end_time": "2031-03-11T09:40:00+01:00",
+                            "duration_minutes": 20
+                        },
+                        {
+                            "start_time": "2031-03-11T09:40:00+01:00",
+                            "end_time": "2031-03-11T10:00:00+01:00",
+                            "duration_minutes": 20
+                        },
+                        {
+                            "start_time": "2031-03-11T10:00:00+01:00",
+                            "end_time": "2031-03-11T10:20:00+01:00",
+                            "duration_minutes": 20
+                        },
+                        {
+                            "start_time": "2031-03-11T10:20:00+01:00",
+                            "end_time": "2031-03-11T10:40:00+01:00",
+                            "duration_minutes": 20
+                        },
+                        {
+                            "start_time": "2031-03-11T10:40:00+01:00",
+                            "end_time": "2031-03-11T11:00:00+01:00",
+                            "duration_minutes": 20
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    "slots 404": {
+        "status": 404,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 404,
+                "message": "Praticien with ID \"inconnu\" was not found."
+            }
+        }
+    },
+    "appointment invalid": {
+        "status": 422,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 422,
+                "message": "Les paramètres de réservation de rendez-vous sont invalides.",
+                "details": {
+                    "patient_id": [
+                        "L'identifiant du patient est obligatoire."
+                    ],
+                    "start_time": [
+                        "L'heure de début du rendez-vous est obligatoire."
+                    ]
+                }
+            }
+        }
+    },
+    "appointment 1": {
+        "status": 201,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{G47}",
+                "practitioner_id": "{PA}",
+                "patient_id": "{P1}",
+                "slot": {
+                    "start_time": "2031-03-10T09:00:00+01:00",
+                    "end_time": "2031-03-10T09:30:00+01:00",
+                    "duration_minutes": 30
+                },
+                "start_time": "2031-03-10T09:00:00+01:00",
+                "end_time": "2031-03-10T09:30:00+01:00",
+                "duration_minutes": 30,
+                "status": "CONFIRMED",
+                "reason": "Consultation",
+                "notes": null,
+                "cancellation_reason": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "appointment practitioner conflict": {
+        "status": 409,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 409,
+                "message": "Le praticien (ID: {PA}) a déjà un rendez-vous planifié sur le créneau du 10/03/2031 09:00."
+            }
+        }
+    },
+    "appointment overlap partial": {
+        "status": 409,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 409,
+                "message": "Le praticien (ID: {PA}) a déjà un rendez-vous planifié sur le créneau du 10/03/2031 09:15."
+            }
+        }
+    },
+    "appointment patient conflict": {
+        "status": 400,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 400,
+                "message": "Le créneau demandé (10/03/2031 09:00) se situe en dehors des heures de consultation du praticien."
+            }
+        }
+    },
+    "appointment outside hours": {
+        "status": 400,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 400,
+                "message": "Le créneau demandé (10/03/2031 13:00) se situe en dehors des heures de consultation du praticien."
+            }
+        }
+    },
+    "appointment day off": {
+        "status": 400,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 400,
+                "message": "Le créneau demandé (12/03/2031 09:00) se situe en dehors des heures de consultation du praticien."
+            }
+        }
+    },
+    "appointment past": {
+        "status": 400,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 400,
+                "message": "Impossible de réserver un rendez-vous dans le passé (2020-03-10 09:00)."
+            }
+        }
+    },
+    "appointment too short": {
+        "status": 400,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 400,
+                "message": "Le créneau demandé (10/03/2031 10:00) se situe en dehors des heures de consultation du praticien."
+            }
+        }
+    },
+    "appointment unknown practitioner": {
+        "status": 404,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 404,
+                "message": "Praticien with ID \"inconnu\" was not found."
+            }
+        }
+    },
+    "appointment unknown patient": {
+        "status": 404,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 404,
+                "message": "Patient with ID \"inconnu\" was not found."
+            }
+        }
+    },
+    "appointment 2": {
+        "status": 201,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{G48}",
+                "practitioner_id": "{PA}",
+                "patient_id": "{P2}",
+                "slot": {
+                    "start_time": "2031-03-10T09:30:00+01:00",
+                    "end_time": "2031-03-10T10:00:00+01:00",
+                    "duration_minutes": 30
+                },
+                "start_time": "2031-03-10T09:30:00+01:00",
+                "end_time": "2031-03-10T10:00:00+01:00",
+                "duration_minutes": 30,
+                "status": "CONFIRMED",
+                "reason": "Consultation",
+                "notes": "RAS",
+                "cancellation_reason": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "appointment 3": {
+        "status": 201,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{G49}",
+                "practitioner_id": "{PA}",
+                "patient_id": "{P3}",
+                "slot": {
+                    "start_time": "2031-03-10T10:00:00+01:00",
+                    "end_time": "2031-03-10T10:30:00+01:00",
+                    "duration_minutes": 30
+                },
+                "start_time": "2031-03-10T10:00:00+01:00",
+                "end_time": "2031-03-10T10:30:00+01:00",
+                "duration_minutes": 30,
+                "status": "CONFIRMED",
+                "reason": "Consultation",
+                "notes": null,
+                "cancellation_reason": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "appointment 4": {
+        "status": 201,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{G50}",
+                "practitioner_id": "{PA}",
+                "patient_id": "{P1}",
+                "slot": {
+                    "start_time": "2031-03-10T10:30:00+01:00",
+                    "end_time": "2031-03-10T11:00:00+01:00",
+                    "duration_minutes": 30
+                },
+                "start_time": "2031-03-10T10:30:00+01:00",
+                "end_time": "2031-03-10T11:00:00+01:00",
+                "duration_minutes": 30,
+                "status": "CONFIRMED",
+                "reason": "Consultation",
+                "notes": null,
+                "cancellation_reason": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "appointment 5": {
+        "status": 201,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{G51}",
+                "practitioner_id": "{PA}",
+                "patient_id": "{P1}",
+                "slot": {
+                    "start_time": "2031-03-11T14:00:00+01:00",
+                    "end_time": "2031-03-11T14:30:00+01:00",
+                    "duration_minutes": 30
+                },
+                "start_time": "2031-03-11T14:00:00+01:00",
+                "end_time": "2031-03-11T14:30:00+01:00",
+                "duration_minutes": 30,
+                "status": "CONFIRMED",
+                "reason": "Consultation",
+                "notes": null,
+                "cancellation_reason": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "slots after bookings": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": {
+                "practitioner_id": "{PA}",
+                "period": {
+                    "start_date": "2031-03-10",
+                    "end_date": "2031-03-10"
+                },
+                "slots": {
+                    "2031-03-10": [
+                        {
+                            "start_time": "2031-03-10T08:30:00+01:00",
+                            "end_time": "2031-03-10T09:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T11:00:00+01:00",
+                            "end_time": "2031-03-10T11:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T11:30:00+01:00",
+                            "end_time": "2031-03-10T12:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T12:00:00+01:00",
+                            "end_time": "2031-03-10T12:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T14:00:00+01:00",
+                            "end_time": "2031-03-10T14:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T14:30:00+01:00",
+                            "end_time": "2031-03-10T15:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T15:00:00+01:00",
+                            "end_time": "2031-03-10T15:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T15:30:00+01:00",
+                            "end_time": "2031-03-10T16:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T16:00:00+01:00",
+                            "end_time": "2031-03-10T16:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T16:30:00+01:00",
+                            "end_time": "2031-03-10T17:00:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T17:00:00+01:00",
+                            "end_time": "2031-03-10T17:30:00+01:00",
+                            "duration_minutes": 30
+                        },
+                        {
+                            "start_time": "2031-03-10T17:30:00+01:00",
+                            "end_time": "2031-03-10T18:00:00+01:00",
+                            "duration_minutes": 30
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    "appointment show": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{R1}",
+                "practitioner_id": "{PA}",
+                "patient_id": "{P1}",
+                "slot": {
+                    "start_time": "2031-03-10T09:00:00+01:00",
+                    "end_time": "2031-03-10T09:30:00+01:00",
+                    "duration_minutes": 30
+                },
+                "start_time": "2031-03-10T09:00:00+01:00",
+                "end_time": "2031-03-10T09:30:00+01:00",
+                "duration_minutes": 30,
+                "status": "CONFIRMED",
+                "reason": "Consultation",
+                "notes": null,
+                "cancellation_reason": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "appointment show 404": {
+        "status": 404,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 404,
+                "message": "Rendez-vous with ID \"inconnu\" was not found."
+            }
+        }
+    },
+    "appointment update": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{R1}",
+                "practitioner_id": "{PA}",
+                "patient_id": "{P1}",
+                "slot": {
+                    "start_time": "2031-03-10T09:00:00+01:00",
+                    "end_time": "2031-03-10T09:30:00+01:00",
+                    "duration_minutes": 30
+                },
+                "start_time": "2031-03-10T09:00:00+01:00",
+                "end_time": "2031-03-10T09:30:00+01:00",
+                "duration_minutes": 30,
+                "status": "CONFIRMED",
+                "reason": "Bilan",
+                "notes": "Apporter analyses",
+                "cancellation_reason": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "appointment reschedule ok": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{R5}",
+                "practitioner_id": "{PA}",
+                "patient_id": "{P1}",
+                "slot": {
+                    "start_time": "2031-03-11T15:00:00+01:00",
+                    "end_time": "2031-03-11T15:30:00+01:00",
+                    "duration_minutes": 30
+                },
+                "start_time": "2031-03-11T15:00:00+01:00",
+                "end_time": "2031-03-11T15:30:00+01:00",
+                "duration_minutes": 30,
+                "status": "CONFIRMED",
+                "reason": "Consultation",
+                "notes": "Reporté: Changement",
+                "cancellation_reason": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "appointment reschedule conflict": {
+        "status": 409,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 409,
+                "message": "Le praticien (ID: {PA}) a déjà un rendez-vous planifié sur le créneau du 10/03/2031 09:00."
+            }
+        }
+    },
+    "appointment reschedule patient conflict": {
+        "status": 409,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 409,
+                "message": "Le praticien (ID: {PA}) a déjà un rendez-vous planifié sur le créneau du 10/03/2031 10:30."
+            }
+        }
+    },
+    "appointment reschedule past": {
+        "status": 400,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 400,
+                "message": "Impossible de réserver un rendez-vous dans le passé (2020-01-01 09:00)."
+            }
+        }
+    },
+    "appointment reschedule outside hours": {
+        "status": 400,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 400,
+                "message": "Le créneau demandé (11/03/2031 07:00) se situe en dehors des heures de consultation du praticien."
+            }
+        }
+    },
+    "appointment reschedule 404": {
+        "status": 404,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 404,
+                "message": "Rendez-vous with ID \"inconnu\" was not found."
+            }
+        }
+    },
+    "appointment reschedule onto itself": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{R5}",
+                "practitioner_id": "{PA}",
+                "patient_id": "{P1}",
+                "slot": {
+                    "start_time": "2031-03-11T15:00:00+01:00",
+                    "end_time": "2031-03-11T15:30:00+01:00",
+                    "duration_minutes": 30
+                },
+                "start_time": "2031-03-11T15:00:00+01:00",
+                "end_time": "2031-03-11T15:30:00+01:00",
+                "duration_minutes": 30,
+                "status": "CONFIRMED",
+                "reason": "Consultation",
+                "notes": "Reporté: Changement",
+                "cancellation_reason": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "appointment cancel no reason": {
+        "status": 422,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 422,
+                "message": "Validation failed.",
+                "details": {
+                    "reason": [
+                        "Le motif d'annulation est obligatoire."
+                    ]
+                }
+            }
+        }
+    },
+    "appointment cancel": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{R2}",
+                "practitioner_id": "{PA}",
+                "patient_id": "{P2}",
+                "slot": {
+                    "start_time": "2031-03-10T09:30:00+01:00",
+                    "end_time": "2031-03-10T10:00:00+01:00",
+                    "duration_minutes": 30
+                },
+                "start_time": "2031-03-10T09:30:00+01:00",
+                "end_time": "2031-03-10T10:00:00+01:00",
+                "duration_minutes": 30,
+                "status": "CANCELLED",
+                "reason": "Consultation",
+                "notes": "RAS",
+                "cancellation_reason": "Empêchement",
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "appointment cancel twice": {
+        "status": 400,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 400,
+                "message": "Impossible d'annuler un rendez-vous avec le statut \"CANCELLED\"."
+            }
+        }
+    },
+    "appointment rebook cancelled slot": {
+        "status": 201,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{G52}",
+                "practitioner_id": "{PA}",
+                "patient_id": "{P3}",
+                "slot": {
+                    "start_time": "2031-03-10T09:30:00+01:00",
+                    "end_time": "2031-03-10T10:00:00+01:00",
+                    "duration_minutes": 30
+                },
+                "start_time": "2031-03-10T09:30:00+01:00",
+                "end_time": "2031-03-10T10:00:00+01:00",
+                "duration_minutes": 30,
+                "status": "CONFIRMED",
+                "reason": "Consultation",
+                "notes": null,
+                "cancellation_reason": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "appointment complete": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{R3}",
+                "practitioner_id": "{PA}",
+                "patient_id": "{P3}",
+                "slot": {
+                    "start_time": "2031-03-10T10:00:00+01:00",
+                    "end_time": "2031-03-10T10:30:00+01:00",
+                    "duration_minutes": 30
+                },
+                "start_time": "2031-03-10T10:00:00+01:00",
+                "end_time": "2031-03-10T10:30:00+01:00",
+                "duration_minutes": 30,
+                "status": "COMPLETED",
+                "reason": "Consultation",
+                "notes": null,
+                "cancellation_reason": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "appointment complete twice": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{R3}",
+                "practitioner_id": "{PA}",
+                "patient_id": "{P3}",
+                "slot": {
+                    "start_time": "2031-03-10T10:00:00+01:00",
+                    "end_time": "2031-03-10T10:30:00+01:00",
+                    "duration_minutes": 30
+                },
+                "start_time": "2031-03-10T10:00:00+01:00",
+                "end_time": "2031-03-10T10:30:00+01:00",
+                "duration_minutes": 30,
+                "status": "COMPLETED",
+                "reason": "Consultation",
+                "notes": null,
+                "cancellation_reason": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "appointment no-show": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{R4}",
+                "practitioner_id": "{PA}",
+                "patient_id": "{P1}",
+                "slot": {
+                    "start_time": "2031-03-10T10:30:00+01:00",
+                    "end_time": "2031-03-10T11:00:00+01:00",
+                    "duration_minutes": 30
+                },
+                "start_time": "2031-03-10T10:30:00+01:00",
+                "end_time": "2031-03-10T11:00:00+01:00",
+                "duration_minutes": 30,
+                "status": "NO_SHOW",
+                "reason": "Consultation",
+                "notes": null,
+                "cancellation_reason": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "appointment no-show twice": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{R4}",
+                "practitioner_id": "{PA}",
+                "patient_id": "{P1}",
+                "slot": {
+                    "start_time": "2031-03-10T10:30:00+01:00",
+                    "end_time": "2031-03-10T11:00:00+01:00",
+                    "duration_minutes": 30
+                },
+                "start_time": "2031-03-10T10:30:00+01:00",
+                "end_time": "2031-03-10T11:00:00+01:00",
+                "duration_minutes": 30,
+                "status": "NO_SHOW",
+                "reason": "Consultation",
+                "notes": null,
+                "cancellation_reason": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "appointment complete 404": {
+        "status": 404,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 404,
+                "message": "Rendez-vous with ID \"inconnu\" was not found."
+            }
+        }
+    },
+    "practitioner appointments": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{R1}",
+                    "practitioner_id": "{PA}",
+                    "patient_id": "{P1}",
+                    "slot": {
+                        "start_time": "2031-03-10T09:00:00+01:00",
+                        "end_time": "2031-03-10T09:30:00+01:00",
+                        "duration_minutes": 30
+                    },
+                    "start_time": "2031-03-10T09:00:00+01:00",
+                    "end_time": "2031-03-10T09:30:00+01:00",
+                    "duration_minutes": 30,
+                    "status": "CONFIRMED",
+                    "reason": "Bilan",
+                    "notes": "Apporter analyses",
+                    "cancellation_reason": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                },
+                {
+                    "id": "{R2}",
+                    "practitioner_id": "{PA}",
+                    "patient_id": "{P2}",
+                    "slot": {
+                        "start_time": "2031-03-10T09:30:00+01:00",
+                        "end_time": "2031-03-10T10:00:00+01:00",
+                        "duration_minutes": 30
+                    },
+                    "start_time": "2031-03-10T09:30:00+01:00",
+                    "end_time": "2031-03-10T10:00:00+01:00",
+                    "duration_minutes": 30,
+                    "status": "CANCELLED",
+                    "reason": "Consultation",
+                    "notes": "RAS",
+                    "cancellation_reason": "Empêchement",
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                },
+                {
+                    "id": "{G52}",
+                    "practitioner_id": "{PA}",
+                    "patient_id": "{P3}",
+                    "slot": {
+                        "start_time": "2031-03-10T09:30:00+01:00",
+                        "end_time": "2031-03-10T10:00:00+01:00",
+                        "duration_minutes": 30
+                    },
+                    "start_time": "2031-03-10T09:30:00+01:00",
+                    "end_time": "2031-03-10T10:00:00+01:00",
+                    "duration_minutes": 30,
+                    "status": "CONFIRMED",
+                    "reason": "Consultation",
+                    "notes": null,
+                    "cancellation_reason": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                },
+                {
+                    "id": "{R3}",
+                    "practitioner_id": "{PA}",
+                    "patient_id": "{P3}",
+                    "slot": {
+                        "start_time": "2031-03-10T10:00:00+01:00",
+                        "end_time": "2031-03-10T10:30:00+01:00",
+                        "duration_minutes": 30
+                    },
+                    "start_time": "2031-03-10T10:00:00+01:00",
+                    "end_time": "2031-03-10T10:30:00+01:00",
+                    "duration_minutes": 30,
+                    "status": "COMPLETED",
+                    "reason": "Consultation",
+                    "notes": null,
+                    "cancellation_reason": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                },
+                {
+                    "id": "{R4}",
+                    "practitioner_id": "{PA}",
+                    "patient_id": "{P1}",
+                    "slot": {
+                        "start_time": "2031-03-10T10:30:00+01:00",
+                        "end_time": "2031-03-10T11:00:00+01:00",
+                        "duration_minutes": 30
+                    },
+                    "start_time": "2031-03-10T10:30:00+01:00",
+                    "end_time": "2031-03-10T11:00:00+01:00",
+                    "duration_minutes": 30,
+                    "status": "NO_SHOW",
+                    "reason": "Consultation",
+                    "notes": null,
+                    "cancellation_reason": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                },
+                {
+                    "id": "{R5}",
+                    "practitioner_id": "{PA}",
+                    "patient_id": "{P1}",
+                    "slot": {
+                        "start_time": "2031-03-11T15:00:00+01:00",
+                        "end_time": "2031-03-11T15:30:00+01:00",
+                        "duration_minutes": 30
+                    },
+                    "start_time": "2031-03-11T15:00:00+01:00",
+                    "end_time": "2031-03-11T15:30:00+01:00",
+                    "duration_minutes": 30,
+                    "status": "CONFIRMED",
+                    "reason": "Consultation",
+                    "notes": "Reporté: Changement",
+                    "cancellation_reason": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "practitioner appointments filtered": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{R2}",
+                    "practitioner_id": "{PA}",
+                    "patient_id": "{P2}",
+                    "slot": {
+                        "start_time": "2031-03-10T09:30:00+01:00",
+                        "end_time": "2031-03-10T10:00:00+01:00",
+                        "duration_minutes": 30
+                    },
+                    "start_time": "2031-03-10T09:30:00+01:00",
+                    "end_time": "2031-03-10T10:00:00+01:00",
+                    "duration_minutes": 30,
+                    "status": "CANCELLED",
+                    "reason": "Consultation",
+                    "notes": "RAS",
+                    "cancellation_reason": "Empêchement",
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "practitioner appointments 404": {
+        "status": 404,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 404,
+                "message": "Praticien with ID \"inconnu\" was not found."
+            }
+        }
+    },
+    "patient appointments": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{R1}",
+                    "practitioner_id": "{PA}",
+                    "patient_id": "{P1}",
+                    "slot": {
+                        "start_time": "2031-03-10T09:00:00+01:00",
+                        "end_time": "2031-03-10T09:30:00+01:00",
+                        "duration_minutes": 30
+                    },
+                    "start_time": "2031-03-10T09:00:00+01:00",
+                    "end_time": "2031-03-10T09:30:00+01:00",
+                    "duration_minutes": 30,
+                    "status": "CONFIRMED",
+                    "reason": "Bilan",
+                    "notes": "Apporter analyses",
+                    "cancellation_reason": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                },
+                {
+                    "id": "{R4}",
+                    "practitioner_id": "{PA}",
+                    "patient_id": "{P1}",
+                    "slot": {
+                        "start_time": "2031-03-10T10:30:00+01:00",
+                        "end_time": "2031-03-10T11:00:00+01:00",
+                        "duration_minutes": 30
+                    },
+                    "start_time": "2031-03-10T10:30:00+01:00",
+                    "end_time": "2031-03-10T11:00:00+01:00",
+                    "duration_minutes": 30,
+                    "status": "NO_SHOW",
+                    "reason": "Consultation",
+                    "notes": null,
+                    "cancellation_reason": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                },
+                {
+                    "id": "{R5}",
+                    "practitioner_id": "{PA}",
+                    "patient_id": "{P1}",
+                    "slot": {
+                        "start_time": "2031-03-11T15:00:00+01:00",
+                        "end_time": "2031-03-11T15:30:00+01:00",
+                        "duration_minutes": 30
+                    },
+                    "start_time": "2031-03-11T15:00:00+01:00",
+                    "end_time": "2031-03-11T15:30:00+01:00",
+                    "duration_minutes": 30,
+                    "status": "CONFIRMED",
+                    "reason": "Consultation",
+                    "notes": "Reporté: Changement",
+                    "cancellation_reason": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "patient appointments filtered": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{R1}",
+                    "practitioner_id": "{PA}",
+                    "patient_id": "{P1}",
+                    "slot": {
+                        "start_time": "2031-03-10T09:00:00+01:00",
+                        "end_time": "2031-03-10T09:30:00+01:00",
+                        "duration_minutes": 30
+                    },
+                    "start_time": "2031-03-10T09:00:00+01:00",
+                    "end_time": "2031-03-10T09:30:00+01:00",
+                    "duration_minutes": 30,
+                    "status": "CONFIRMED",
+                    "reason": "Bilan",
+                    "notes": "Apporter analyses",
+                    "cancellation_reason": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                },
+                {
+                    "id": "{R5}",
+                    "practitioner_id": "{PA}",
+                    "patient_id": "{P1}",
+                    "slot": {
+                        "start_time": "2031-03-11T15:00:00+01:00",
+                        "end_time": "2031-03-11T15:30:00+01:00",
+                        "duration_minutes": 30
+                    },
+                    "start_time": "2031-03-11T15:00:00+01:00",
+                    "end_time": "2031-03-11T15:30:00+01:00",
+                    "duration_minutes": 30,
+                    "status": "CONFIRMED",
+                    "reason": "Consultation",
+                    "notes": "Reporté: Changement",
+                    "cancellation_reason": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "patient appointments 404": {
+        "status": 404,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 404,
+                "message": "Patient with ID \"inconnu\" was not found."
+            }
+        }
+    },
+    "service countByStatusForPractitioner": {
+        "PENDING": 0,
+        "CONFIRMED": 3,
+        "CANCELLED": 1,
+        "COMPLETED": 1,
+        "NO_SHOW": 1
+    },
+    "service patient history summary": {
+        "total": 3,
+        "completed": 0,
+        "cancelled": 0,
+        "no_show": 1,
+        "upcoming": 2
+    },
+    "service today appointments": 0,
+    "service patient count": 3,
+    "service hasAvailabilities A": true,
+    "service hasAvailabilities unknown": false,
+    "profile 0 create": {
+        "status": 201,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{G53}",
+                "first_name": "Prof0",
+                "last_name": "Test",
+                "full_name": "Dr Prof0 Test",
+                "email": "prof0@test.local",
+                "phone": "0100000000",
+                "speciality": "Pédiatre",
+                "speciality_key": "PEDIATRICS",
+                "address": "rue",
+                "city": "Paris",
+                "zip_code": "75010",
+                "consultation_fee": 40,
+                "slot_duration_minutes": 15,
+                "bio": null,
+                "rpps_number": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "profile 0 availabilities": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{G54}",
+                    "practitioner_id": "{PR0}",
+                    "day_of_week": 3,
+                    "day_name": "Mercredi",
+                    "start_time": "07:00",
+                    "end_time": "17:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G55}",
+                    "practitioner_id": "{PR0}",
+                    "day_of_week": 5,
+                    "day_name": "Vendredi",
+                    "start_time": "07:30",
+                    "end_time": "19:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G56}",
+                    "practitioner_id": "{PR0}",
+                    "day_of_week": 5,
+                    "day_name": "Vendredi",
+                    "start_time": "14:00",
+                    "end_time": "19:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G57}",
+                    "practitioner_id": "{PR0}",
+                    "day_of_week": 1,
+                    "day_name": "Lundi",
+                    "start_time": "07:00",
+                    "end_time": "12:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G58}",
+                    "practitioner_id": "{PR0}",
+                    "day_of_week": 2,
+                    "day_name": "Mardi",
+                    "start_time": "08:00",
+                    "end_time": "17:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "profile 1 create": {
+        "status": 201,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{G59}",
+                "first_name": "Prof1",
+                "last_name": "Test",
+                "full_name": "Dr Prof1 Test",
+                "email": "prof1@test.local",
+                "phone": "0100000000",
+                "speciality": "Chirurgien-dentiste",
+                "speciality_key": "DENTISTRY",
+                "address": "rue",
+                "city": "Lille",
+                "zip_code": "59000",
+                "consultation_fee": 60,
+                "slot_duration_minutes": 30,
+                "bio": null,
+                "rpps_number": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "profile 1 availabilities": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{G60}",
+                    "practitioner_id": "{PR1}",
+                    "day_of_week": 2,
+                    "day_name": "Mardi",
+                    "start_time": "08:00",
+                    "end_time": "17:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G61}",
+                    "practitioner_id": "{PR1}",
+                    "day_of_week": 4,
+                    "day_name": "Jeudi",
+                    "start_time": "07:00",
+                    "end_time": "19:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G62}",
+                    "practitioner_id": "{PR1}",
+                    "day_of_week": 5,
+                    "day_name": "Vendredi",
+                    "start_time": "06:00",
+                    "end_time": "12:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G63}",
+                    "practitioner_id": "{PR1}",
+                    "day_of_week": 5,
+                    "day_name": "Vendredi",
+                    "start_time": "06:30",
+                    "end_time": "19:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G64}",
+                    "practitioner_id": "{PR1}",
+                    "day_of_week": 1,
+                    "day_name": "Lundi",
+                    "start_time": "07:00",
+                    "end_time": "10:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "profile 2 create": {
+        "status": 201,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{G65}",
+                "first_name": "Prof2",
+                "last_name": "Test",
+                "full_name": "Dr Prof2 Test",
+                "email": "prof2@test.local",
+                "phone": "0100000000",
+                "speciality": "Chirurgien orthopédiste",
+                "speciality_key": "ORTHOPEDICS",
+                "address": "rue",
+                "city": "Lyon",
+                "zip_code": "69002",
+                "consultation_fee": 80,
+                "slot_duration_minutes": 20,
+                "bio": null,
+                "rpps_number": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "profile 2 availabilities": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{G66}",
+                    "practitioner_id": "{PR2}",
+                    "day_of_week": 6,
+                    "day_name": "Samedi",
+                    "start_time": "06:00",
+                    "end_time": "12:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G67}",
+                    "practitioner_id": "{PR2}",
+                    "day_of_week": 6,
+                    "day_name": "Samedi",
+                    "start_time": "06:30",
+                    "end_time": "14:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G68}",
+                    "practitioner_id": "{PR2}",
+                    "day_of_week": 7,
+                    "day_name": "Dimanche",
+                    "start_time": "08:00",
+                    "end_time": "21:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G69}",
+                    "practitioner_id": "{PR2}",
+                    "day_of_week": 7,
+                    "day_name": "Dimanche",
+                    "start_time": "09:00",
+                    "end_time": "12:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G70}",
+                    "practitioner_id": "{PR2}",
+                    "day_of_week": 3,
+                    "day_name": "Mercredi",
+                    "start_time": "07:00",
+                    "end_time": "12:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "profile 3 create": {
+        "status": 201,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{G71}",
+                "first_name": "Prof3",
+                "last_name": "Test",
+                "full_name": "Dr Prof3 Test",
+                "email": "prof3@test.local",
+                "phone": "0100000000",
+                "speciality": "Médecin généraliste",
+                "speciality_key": "GENERAL_PRACTICE",
+                "address": "rue",
+                "city": "Paris",
+                "zip_code": "75005",
+                "consultation_fee": 26,
+                "slot_duration_minutes": 15,
+                "bio": null,
+                "rpps_number": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "profile 3 availabilities": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{G72}",
+                    "practitioner_id": "{PR3}",
+                    "day_of_week": 6,
+                    "day_name": "Samedi",
+                    "start_time": "08:00",
+                    "end_time": "13:30",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G73}",
+                    "practitioner_id": "{PR3}",
+                    "day_of_week": 6,
+                    "day_name": "Samedi",
+                    "start_time": "09:00",
+                    "end_time": "11:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G74}",
+                    "practitioner_id": "{PR3}",
+                    "day_of_week": 7,
+                    "day_name": "Dimanche",
+                    "start_time": "08:00",
+                    "end_time": "14:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G75}",
+                    "practitioner_id": "{PR3}",
+                    "day_of_week": 7,
+                    "day_name": "Dimanche",
+                    "start_time": "08:30",
+                    "end_time": "10:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G76}",
+                    "practitioner_id": "{PR3}",
+                    "day_of_week": 5,
+                    "day_name": "Vendredi",
+                    "start_time": "07:00",
+                    "end_time": "19:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G77}",
+                    "practitioner_id": "{PR3}",
+                    "day_of_week": 5,
+                    "day_name": "Vendredi",
+                    "start_time": "08:00",
+                    "end_time": "19:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "profile 4 create": {
+        "status": 201,
+        "body": {
+            "success": true,
+            "data": {
+                "id": "{G78}",
+                "first_name": "Prof4",
+                "last_name": "Test",
+                "full_name": "Dr Prof4 Test",
+                "email": "prof4@test.local",
+                "phone": "0100000000",
+                "speciality": "Masseur-kinésithérapeute",
+                "speciality_key": "PHYSIOTHERAPY",
+                "address": "rue",
+                "city": "Nantes",
+                "zip_code": "44000",
+                "consultation_fee": 30,
+                "slot_duration_minutes": 30,
+                "bio": null,
+                "rpps_number": null,
+                "created_at": "<timestamp>",
+                "updated_at": "<timestamp>"
+            }
+        }
+    },
+    "profile 4 availabilities": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{G79}",
+                    "practitioner_id": "{PR4}",
+                    "day_of_week": 6,
+                    "day_name": "Samedi",
+                    "start_time": "08:00",
+                    "end_time": "14:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G80}",
+                    "practitioner_id": "{PR4}",
+                    "day_of_week": 6,
+                    "day_name": "Samedi",
+                    "start_time": "08:30",
+                    "end_time": "10:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G81}",
+                    "practitioner_id": "{PR4}",
+                    "day_of_week": 7,
+                    "day_name": "Dimanche",
+                    "start_time": "08:00",
+                    "end_time": "14:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G82}",
+                    "practitioner_id": "{PR4}",
+                    "day_of_week": 7,
+                    "day_name": "Dimanche",
+                    "start_time": "08:30",
+                    "end_time": "11:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                },
+                {
+                    "id": "{G83}",
+                    "practitioner_id": "{PR4}",
+                    "day_of_week": 1,
+                    "day_name": "Lundi",
+                    "start_time": "07:00",
+                    "end_time": "09:00",
+                    "is_recurring": true,
+                    "specific_date": null,
+                    "is_day_off": false,
+                    "created_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "service weekly hours profile 0": 41.92,
+    "service recurring profile 0": [
+        {
+            "id": "{G57}",
+            "practitioner_id": "{PR0}",
+            "day_of_week": 1,
+            "day_name": "Lundi",
+            "start_time": "07:00",
+            "end_time": "12:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        },
+        {
+            "id": "{G58}",
+            "practitioner_id": "{PR0}",
+            "day_of_week": 2,
+            "day_name": "Mardi",
+            "start_time": "08:00",
+            "end_time": "17:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        },
+        {
+            "id": "{G54}",
+            "practitioner_id": "{PR0}",
+            "day_of_week": 3,
+            "day_name": "Mercredi",
+            "start_time": "07:00",
+            "end_time": "17:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        },
+        {
+            "id": "{G55}",
+            "practitioner_id": "{PR0}",
+            "day_of_week": 5,
+            "day_name": "Vendredi",
+            "start_time": "07:30",
+            "end_time": "19:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        },
+        {
+            "id": "{G56}",
+            "practitioner_id": "{PR0}",
+            "day_of_week": 5,
+            "day_name": "Vendredi",
+            "start_time": "14:00",
+            "end_time": "19:30",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        }
+    ],
+    "service weekly hours profile 1": 43.58,
+    "service recurring profile 1": [
+        {
+            "id": "{G64}",
+            "practitioner_id": "{PR1}",
+            "day_of_week": 1,
+            "day_name": "Lundi",
+            "start_time": "07:00",
+            "end_time": "10:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        },
+        {
+            "id": "{G60}",
+            "practitioner_id": "{PR1}",
+            "day_of_week": 2,
+            "day_name": "Mardi",
+            "start_time": "08:00",
+            "end_time": "17:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        },
+        {
+            "id": "{G61}",
+            "practitioner_id": "{PR1}",
+            "day_of_week": 4,
+            "day_name": "Jeudi",
+            "start_time": "07:00",
+            "end_time": "19:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        },
+        {
+            "id": "{G62}",
+            "practitioner_id": "{PR1}",
+            "day_of_week": 5,
+            "day_name": "Vendredi",
+            "start_time": "06:00",
+            "end_time": "12:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        },
+        {
+            "id": "{G63}",
+            "practitioner_id": "{PR1}",
+            "day_of_week": 5,
+            "day_name": "Vendredi",
+            "start_time": "06:30",
+            "end_time": "19:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        }
+    ],
+    "service weekly hours profile 2": 36.75,
+    "service recurring profile 2": [
+        {
+            "id": "{G70}",
+            "practitioner_id": "{PR2}",
+            "day_of_week": 3,
+            "day_name": "Mercredi",
+            "start_time": "07:00",
+            "end_time": "12:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        },
+        {
+            "id": "{G66}",
+            "practitioner_id": "{PR2}",
+            "day_of_week": 6,
+            "day_name": "Samedi",
+            "start_time": "06:00",
+            "end_time": "12:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        },
+        {
+            "id": "{G67}",
+            "practitioner_id": "{PR2}",
+            "day_of_week": 6,
+            "day_name": "Samedi",
+            "start_time": "06:30",
+            "end_time": "14:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        },
+        {
+            "id": "{G68}",
+            "practitioner_id": "{PR2}",
+            "day_of_week": 7,
+            "day_name": "Dimanche",
+            "start_time": "08:00",
+            "end_time": "21:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        },
+        {
+            "id": "{G69}",
+            "practitioner_id": "{PR2}",
+            "day_of_week": 7,
+            "day_name": "Dimanche",
+            "start_time": "09:00",
+            "end_time": "12:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        }
+    ],
+    "service weekly hours profile 3": 39.5,
+    "service recurring profile 3": [
+        {
+            "id": "{G76}",
+            "practitioner_id": "{PR3}",
+            "day_of_week": 5,
+            "day_name": "Vendredi",
+            "start_time": "07:00",
+            "end_time": "19:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        },
+        {
+            "id": "{G77}",
+            "practitioner_id": "{PR3}",
+            "day_of_week": 5,
+            "day_name": "Vendredi",
+            "start_time": "08:00",
+            "end_time": "19:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        },
+        {
+            "id": "{G72}",
+            "practitioner_id": "{PR3}",
+            "day_of_week": 6,
+            "day_name": "Samedi",
+            "start_time": "08:00",
+            "end_time": "13:30",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        },
+        {
+            "id": "{G73}",
+            "practitioner_id": "{PR3}",
+            "day_of_week": 6,
+            "day_name": "Samedi",
+            "start_time": "09:00",
+            "end_time": "11:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        },
+        {
+            "id": "{G74}",
+            "practitioner_id": "{PR3}",
+            "day_of_week": 7,
+            "day_name": "Dimanche",
+            "start_time": "08:00",
+            "end_time": "14:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        },
+        {
+            "id": "{G75}",
+            "practitioner_id": "{PR3}",
+            "day_of_week": 7,
+            "day_name": "Dimanche",
+            "start_time": "08:30",
+            "end_time": "10:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        }
+    ],
+    "service weekly hours profile 4": 18.92,
+    "service recurring profile 4": [
+        {
+            "id": "{G83}",
+            "practitioner_id": "{PR4}",
+            "day_of_week": 1,
+            "day_name": "Lundi",
+            "start_time": "07:00",
+            "end_time": "09:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        },
+        {
+            "id": "{G79}",
+            "practitioner_id": "{PR4}",
+            "day_of_week": 6,
+            "day_name": "Samedi",
+            "start_time": "08:00",
+            "end_time": "14:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        },
+        {
+            "id": "{G80}",
+            "practitioner_id": "{PR4}",
+            "day_of_week": 6,
+            "day_name": "Samedi",
+            "start_time": "08:30",
+            "end_time": "10:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        },
+        {
+            "id": "{G81}",
+            "practitioner_id": "{PR4}",
+            "day_of_week": 7,
+            "day_name": "Dimanche",
+            "start_time": "08:00",
+            "end_time": "14:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        },
+        {
+            "id": "{G82}",
+            "practitioner_id": "{PR4}",
+            "day_of_week": 7,
+            "day_name": "Dimanche",
+            "start_time": "08:30",
+            "end_time": "11:00",
+            "is_recurring": true,
+            "specific_date": null,
+            "is_day_off": false,
+            "created_at": "<timestamp>"
+        }
+    ],
+    "service weekly hours practitioner A": 56.83,
+    "service weekly hours unknown": [
+        "App\\Domain\\Exception\\EntityNotFoundException",
+        "Praticien with ID \"inconnu\" was not found."
+    ],
+    "service countBySpeciality": {
+        "Médecin généraliste": 2,
+        "Cardiologue": 1,
+        "Pédiatre": 1,
+        "Chirurgien-dentiste": 1,
+        "Chirurgien orthopédiste": 1,
+        "Masseur-kinésithérapeute": 1
+    },
+    "service average fee": 45.14,
+    "service average fee pediatrics": 40,
+    "service by speciality": 2,
+    "service patients by city": 0,
+    "service patients created after": 3,
+    "service patients created after future": 0,
+    "service addAvailability": {
+        "id": "{G84}",
+        "practitioner_id": "{PR0}",
+        "day_of_week": 2,
+        "day_name": "Mardi",
+        "start_time": "10:00",
+        "end_time": "11:00",
+        "is_recurring": false,
+        "specific_date": "2031-05-05",
+        "is_day_off": false,
+        "created_at": "<timestamp>"
+    },
+    "service addAvailability dayoff": {
+        "id": "{G85}",
+        "practitioner_id": "{PR0}",
+        "day_of_week": 2,
+        "day_name": "Mardi",
+        "start_time": "00:00",
+        "end_time": "23:59",
+        "is_recurring": false,
+        "specific_date": null,
+        "is_day_off": true,
+        "created_at": "<timestamp>"
+    },
+    "service addAvailability unknown": [
+        "App\\Domain\\Exception\\EntityNotFoundException",
+        "Praticien with ID \"inconnu\" was not found."
+    ],
+    "service slots calculator helpers": {
+        "minutes": 420,
+        "first": {
+            "date": "2031-03-10",
+            "slot": {
+                "start_time": "2031-03-10T08:30:00+01:00",
+                "end_time": "2031-03-10T09:00:00+01:00",
+                "duration_minutes": 30
+            }
+        },
+        "periods": {
+            "morning": 5,
+            "afternoon": 9
+        }
+    },
+    "patient delete": {
+        "status": 204,
+        "body": null
+    },
+    "patient delete again": {
+        "status": 404,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 404,
+                "message": "Patient with ID \"{P3}\" was not found."
+            }
+        }
+    },
+    "patient get after delete": {
+        "status": 404,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 404,
+                "message": "Patient with ID \"{P3}\" was not found."
+            }
+        }
+    },
+    "patient with appointments delete": {
+        "status": 204,
+        "body": null
+    },
+    "practitioner delete": {
+        "status": 204,
+        "body": null
+    },
+    "practitioner delete again": {
+        "status": 404,
+        "body": {
+            "success": false,
+            "error": {
+                "code": 404,
+                "message": "Praticien with ID \"{PB}\" was not found."
+            }
+        }
+    },
+    "practitioner A delete (with appointments)": {
+        "status": 204,
+        "body": null
+    },
+    "final health": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": {
+                "status": "healthy",
+                "service": "Santé Connect API - Prise de rendez-vous médicaux",
+                "version": "1.0.0",
+                "timestamp": "<timestamp>",
+                "statistics": {
+                    "practitioners": 5,
+                    "patients": 1
+                }
+            }
+        }
+    },
+    "final practitioners": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{PR0}",
+                    "first_name": "Prof0",
+                    "last_name": "Test",
+                    "full_name": "Dr Prof0 Test",
+                    "email": "prof0@test.local",
+                    "phone": "0100000000",
+                    "speciality": "Pédiatre",
+                    "speciality_key": "PEDIATRICS",
+                    "address": "rue",
+                    "city": "Paris",
+                    "zip_code": "75010",
+                    "consultation_fee": 40,
+                    "slot_duration_minutes": 15,
+                    "bio": null,
+                    "rpps_number": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                },
+                {
+                    "id": "{PR1}",
+                    "first_name": "Prof1",
+                    "last_name": "Test",
+                    "full_name": "Dr Prof1 Test",
+                    "email": "prof1@test.local",
+                    "phone": "0100000000",
+                    "speciality": "Chirurgien-dentiste",
+                    "speciality_key": "DENTISTRY",
+                    "address": "rue",
+                    "city": "Lille",
+                    "zip_code": "59000",
+                    "consultation_fee": 60,
+                    "slot_duration_minutes": 30,
+                    "bio": null,
+                    "rpps_number": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                },
+                {
+                    "id": "{PR2}",
+                    "first_name": "Prof2",
+                    "last_name": "Test",
+                    "full_name": "Dr Prof2 Test",
+                    "email": "prof2@test.local",
+                    "phone": "0100000000",
+                    "speciality": "Chirurgien orthopédiste",
+                    "speciality_key": "ORTHOPEDICS",
+                    "address": "rue",
+                    "city": "Lyon",
+                    "zip_code": "69002",
+                    "consultation_fee": 80,
+                    "slot_duration_minutes": 20,
+                    "bio": null,
+                    "rpps_number": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                },
+                {
+                    "id": "{PR3}",
+                    "first_name": "Prof3",
+                    "last_name": "Test",
+                    "full_name": "Dr Prof3 Test",
+                    "email": "prof3@test.local",
+                    "phone": "0100000000",
+                    "speciality": "Médecin généraliste",
+                    "speciality_key": "GENERAL_PRACTICE",
+                    "address": "rue",
+                    "city": "Paris",
+                    "zip_code": "75005",
+                    "consultation_fee": 26,
+                    "slot_duration_minutes": 15,
+                    "bio": null,
+                    "rpps_number": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                },
+                {
+                    "id": "{PR4}",
+                    "first_name": "Prof4",
+                    "last_name": "Test",
+                    "full_name": "Dr Prof4 Test",
+                    "email": "prof4@test.local",
+                    "phone": "0100000000",
+                    "speciality": "Masseur-kinésithérapeute",
+                    "speciality_key": "PHYSIOTHERAPY",
+                    "address": "rue",
+                    "city": "Nantes",
+                    "zip_code": "44000",
+                    "consultation_fee": 30,
+                    "slot_duration_minutes": 30,
+                    "bio": null,
+                    "rpps_number": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                }
+            ]
+        }
+    },
+    "final patients": {
+        "status": 200,
+        "body": {
+            "success": true,
+            "data": [
+                {
+                    "id": "{P2}",
+                    "first_name": "Claire",
+                    "last_name": "Dubois",
+                    "full_name": "Claire Dubois",
+                    "email": "claire@test.local",
+                    "phone": "0611223344",
+                    "birth_date": "1990-01-02",
+                    "social_security_number": null,
+                    "address": null,
+                    "created_at": "<timestamp>",
+                    "updated_at": "<timestamp>"
+                }
+            ]
+        }
+    }
+}
